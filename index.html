@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Maligayang Kaarawan! 🎂✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    .floating-shape {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.15;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0.15;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .birthday-card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 48px;
+      padding: 48px 40px;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.1);
+      position: relative;
+      z-index: 10;
+      animation: cardFloat 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+      backdrop-filter: blur(2px);
+    }
+
+    @keyframes cardFloat {
+      0% {
+        opacity: 0;
+        transform: translateY(60px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .cake-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .cake {
+      font-size: 100px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+    }
+
+    .cake:hover {
+      transform: scale(1.05);
+    }
+
+    .candle {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 35px;
+      animation: flicker 0.5s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+      50% { opacity: 0.8; transform: translateX(-50%) scale(1.05); }
+    }
+
+    .badge-year {
+      display: inline-block;
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      color: white;
+      margin: 16px 0 8px;
+    }
+
+    .birthday-card h1 {
+      font-size: 48px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 16px 0 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .recipient-name {
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .recipient-name::before,
+    .recipient-name::after {
+      content: '🎉';
+      font-size: 24px;
+      background: none;
+      -webkit-text-fill-color: initial;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .recipient-name::before {
+      left: -40px;
+    }
+
+    .recipient-name::after {
+      right: -40px;
+    }
+
+    .message-box {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-radius: 28px;
+      padding: 24px;
+      margin: 24px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .message-box::before {
+      content: '"';
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-size: 80px;
+      opacity: 0.2;
+      font-family: serif;
+      color: #d97706;
+    }
+
+    .birthday-message {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #78350f;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+
+    .countdown-section {
+      background: #f8fafc;
+      border-radius: 24px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .countdown-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-item {
+      text-align: center;
+      min-width: 70px;
+    }
+
+    .countdown-number {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .countdown-label {
+      font-size: 10px;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+
+    .interactive-area {
+      margin: 24px 0;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 60px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      font-family: 'Poppins', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: white;
+      box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(240, 147, 251, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #667eea;
+      color: #667eea;
+    }
+
+    .btn-outline:hover {
+      background: #667eea;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .gift-container {
+      margin: 20px 0;
+    }
+
+    .gift-box {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      border-radius: 20px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .gift-box:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .gift-box i {
+      font-size: 40px;
+      color: white;
+    }
+
+    .gift-reveal {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #10b981;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s;
+    }
+
+    .gift-reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 40px;
+      padding: 40px 32px;
+      max-width: 350px;
+      width: 90%;
+      text-align: center;
+      animation: modalPop 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-content i {
+      font-size: 70px;
+      margin-bottom: 20px;
+    }
+
+    .modal-content p {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .modal-close {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: 0.3s;
+    }
+
+    .modal-close:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 11px;
+      color: #94a3b8;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 20px;
+    }
+
+    @media (max-width: 550px) {
+      .birthday-card {
+        padding: 32px 24px;
+      }
+      .birthday-card h1 {
+        font-size: 36px;
+      }
+      .recipient-name {
+        font-size: 24px;
+      }
+      .recipient-name::before,
+      .recipient-name::after {
+        font-size: 18px;
+      }
+      .recipient-name::before {
+        left: -30px;
+      }
+      .recipient-name::after {
+        right: -30px;
+      }
+      .cake {
+        font-size: 70px;
+      }
+      .candle {
+        font-size: 25px;
+        top: -10px;
+      }
+      .btn {
+        padding: 10px 18px;
+        font-size: 12px;
+      }
+      .countdown-item {
+        min-width: 55px;
+      }
+      .countdown-number {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .btn-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div id="floatingShapes"></div>
+
+<div class="birthday-card">
+  <div class="cake-wrapper">
+    <div class="cake" id="cake">
+      🎂
+    </div>
+    <div class="candle" id="candle">
+      🕯️
+    </div>
+  </div>
+
+  <div class="badge-year">
+    ✨ Espesyal na Araw ✨
+  </div>
+
+  <h1>Maligayang Kaarawan!</h1>
+  
+  <div class="recipient-name" id="recipientName">
+    Mahal ko
+  </div>
+
+  <div class="message-box">
+    <div class="birthday-message" id="birthdayMessage">
+      Naglo-load...
+    </div>
+  </div>
+
+  <div class="countdown-section" id="countdownSection" style="display: none;">
+    <div class="countdown-title">
+      <i class="far fa-clock"></i> Patungo sa masayang araw
+    </div>
+    <div class="countdown" id="countdown">
+      <div class="countdown-item">
+        <div class="countdown-number" id="days">00</div>
+        <div class="countdown-label">Araw</div>
+      </div>
+      <div class="countdown-item">
+        <div class="countdown-number" id="hours">00</div>
+        <div class="countdown-label">Oras</div>
+      </div>
+      <div class="countdown-item">
+        <div class="countdown-number" id="minutes">00</div>
+        <div class="countdown-label">Minuto</div>
+      </div>
+      <div class="countdown-item">
+        <div class="countdown-number" id="seconds">00</div>
+        <div class="countdown-label">Segundo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gift-container">
+    <div class="gift-box" id="giftBox">
+      <i class="fas fa-gift"></i>
+    </div>
+    <div class="gift-reveal" id="giftReveal">
+      🎁 I-click para sa sorpresa!
+    </div>
+  </div>
+
+  <div class="interactive-area">
+    <div class="btn-group">
+      <button class="btn btn-primary" id="celebrateBtn">
+        <i class="fas fa-glass-cheers"></i> Magdiwang!
+      </button>
+      <button class="btn btn-secondary" id="wishBtn">
+        <i class="fas fa-heart"></i> Mag-wish
+      </button>
+      <button class="btn btn-outline" id="musicBtn">
+        <i class="fas fa-music"></i> Patugtog ng Musika
+      </button>
+    </div>
+  </div>
+
+  <audio id="birthdaySong" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <footer>
+    <i class="fas fa-heart" style="color: #f5576c;"></i> Ginawa nang may pagmamahal para sa'yo
+  </footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <i class="fas fa-heart" id="modalIcon" style="color: #f5576c;"></i>
+    <p id="modalText">🎉 Maligayang Kaarawan! 🎂</p>
+    <button class="modal-close" onclick="closeModal()">Isara</button>
+  </div>
+</div>
+
+<script>
+  // ============ KONFIGURASYON ============
+  const NAMA_PENERIMA = "Yannn";
+  const TANGGAL_ULANG_TAHUN = "2026-06-13";
+  const UCAPAN_KUSTOM = `Kamusta ${NAMA_PENERIMA}! 🎉✨
+
+Maligayang kaarawan sa'yo! Sana maging sobrang astig ang taon na ito para sa'yo! 🚀
+
+Sa espesyal na araw na ito, gusto ko lang sabihin na: Salamat dahil ikaw ay isang taong cool, mabait, at palaging nagpapakulay sa paligid. 🌈
+
+Sana matagal kang mabuhay, laging malusog, lalong magtagumpay, dumami ang swerte, at lahat ng pangarap mo ay matupad agad! 💫
+
+Huwag kalimutang maging masaya palagi, dahil karapat-dapat ka sa pinakamagandang bagay sa buhay! 🥳💝
+
+Mahal kita! 💌`;
+
+  const PESAN_KEJUTAN = "🎁 SORPRESA! 🎁\n\nSana ang taong ito ay magdala ng maraming kaligayahan, napakalaking tagumpay, at taos-pusong pagmamahal para sa'yo! 🎂✨💖";
+  // ====================================
+
+  document.getElementById('recipientName').innerHTML = NAMA_PENERIMA;
+  document.getElementById('birthdayMessage').innerHTML = UCAPAN_KUSTOM.replace(/\n/g, '<br>');
+
+  function createStars() {
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 200; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.width = Math.random() * 3 + 1 + 'px';
+      star.style.height = star.style.width;
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 5 + 's';
+      star.style.animationDuration = Math.random() * 3 + 2 + 's';
+      starsContainer.appendChild(star);
+    }
+  }
+  createStars();
+
+  function createFloatingShapes() {
+    const shapes = ['🎈', '🎉', '🎊', '✨', '💫', '🌟', '⭐'];
+    const container = document.getElementById('floatingShapes');
+    for (let i = 0; i < 30; i++) {
+      const shape = document.createElement('div');
+      shape.className = 'floating-shape';
+      shape.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+      shape.style.left = Math.random() * 100 + '%';
+      shape.style.top = Math.random() * 100 + '%';
+      shape.style.fontSize = (Math.random() * 30 + 20) + 'px';
+      shape.style.animation = `floatUp ${Math.random() * 8 + 5}s linear infinite`;
+      shape.style.animationDelay = Math.random() * 10 + 's';
+      container.appendChild(shape);
+    }
+  }
+  createFloatingShapes();
+
+  function startConfetti() {
+    const canvas = document.createElement('canvas');
+    canvas.id = 'confettiCanvas';
+    canvas.style.position = 'fixed';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '999';
+    document.body.appendChild(canvas);
+    
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    let particles = [];
+    let animationId = null;
+    
+    class Confetti {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height - canvas.height;
+        this.size = Math.random() * 8 + 4;
+        this.speedY = Math.random() * 5 + 3;
+        this.speedX = Math.random() * 2 - 1;
+        this.color = `hsl(${Math.random() * 360}, 70%, 60%)`;
+        this.rotation = Math.random() * 360;
+        this.rotateSpeed = Math.random() * 10 - 5;
+      }
+      
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        this.rotation += this.rotateSpeed;
+        if (this.y > canvas.height) {
+          this.y = -10;
+          this.x = Math.random() * canvas.width;
+        }
+      }
+      
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation * Math.PI / 180);
+        ctx.fillStyle = this.color;
+        ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+        ctx.restore();
+      }
+    }
+    
+    for (let i = 0; i < 200; i++) {
+      particles.push(new Confetti());
+    }
+    
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      animationId = requestAnimationFrame(animate);
+    }
+    
+    animate();
+    
+    setTimeout(() => {
+      if (animationId) cancelAnimationFrame(animationId);
+      canvas.remove();
+    }, 4000);
+  }
+
+  let candleLit = true;
+  document.getElementById('candle').addEventListener('click', () => {
+    if (candleLit) {
+      document.getElementById('candle').style.opacity = '0.3';
+      document.getElementById('candle').innerHTML = '💨';
+      candleLit = false;
+      startConfetti();
+      showModal('🎂 MALIGAYANG KAARAWAN! 🎂', '🥳 Pumutok ka ng kandila! Sana matupad ang wish mo! ✨');
+    }
+  });
+
+  document.getElementById('cake').addEventListener('click', () => {
+    startConfetti();
+    showModal('🍰 Hiwa ng cake!', 'Sana kasing tamis ng cake! 🎂💕');
+  });
+
+  let giftOpened = false;
+  document.getElementById('giftBox').addEventListener('click', () => {
+    if (!giftOpened) {
+      giftOpened = true;
+      document.getElementById('giftReveal').innerHTML = '🎁 Bukas na ang sorpresa! 🎁<br>' + PESAN_KEJUTAN.replace(/\n/g, '<br>');
+      document.getElementById('giftReveal').classList.add('show');
+      startConfetti();
+      showModal('🎁 ESPESYAL NA REGALO! 🎁', PESAN_KEJUTAN);
+    }
+  });
+
+  document.getElementById('celebrateBtn').addEventListener('click', () => {
+    startConfetti();
+    showModal('🎉 YAY! 🎉', 'Maligayang pagdiriwang ng iyong espesyal na araw! 🥳🎊');
+  });
+
+  document.getElementById('wishBtn').addEventListener('click', () => {
+    startConfetti();
+    showModal('💝 PINAKAMABUTING DALANGIN 💝', UCAPAN_KUSTOM.split('\n')[0] + ' 🎂✨');
+  });
+
+  let isPlaying = false;
+  const audio = document.getElementById('birthdaySong');
+  const musicBtn = document.getElementById('musicBtn');
+  
+  musicBtn.addEventListener('click', () => {
+    if (!isPlaying) {
+      audio.play();
+      isPlaying = true;
+      musicBtn.innerHTML = '<i class="fas fa-stop"></i> Ihinto';
+      showModal('🎵 Musika ay Pinaandar 🎵', 'Sayaing makinig sa espesyal na tugtog! 🎶');
+    } else {
+      audio.pause();
+      isPlaying = false;
+      musicBtn.innerHTML = '<i class="fas fa-music"></i> Patugtog ng Musika';
+    }
+  });
+
+  function updateCountdown() {
+    const birthdayDate = new Date(TANGGAL_ULANG_TAHUN);
+    const today = new Date();
+    const diff = birthdayDate - today;
+    
+    if (diff > 0) {
+      document.getElementById('countdownSection').style.display = 'block';
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (86400000)) / (3600000));
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+      
+      document.getElementById('days').innerHTML = String(days).padStart(2, '0');
+      document.getElementById('hours').innerHTML = String(hours).padStart(2, '0');
+      document.getElementById('minutes').innerHTML = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').innerHTML = String(seconds).padStart(2, '0');
+    } else if (Math.abs(diff) < 86400000) {
+      document.getElementById('countdownSection').style.display = 'block';
+      document.getElementById('countdown').innerHTML = '<div style="text-align:center; width:100%;">🎉 NGAYON AY IYONG KAARAWAN! 🎉</div>';
+    } else {
+      document.getElementById('countdownSection').style.display = 'none';
+    }
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  const modal = document.getElementById('modal');
+  
+  function showModal(iconText, message) {
+    const modalIcon = document.getElementById('modalIcon');
+    const modalText = document.getElementById('modalText');
+    
+    if (iconText.includes('🎂') || iconText.includes('🎉')) {
+      modalIcon.innerHTML = '🎉';
+      modalIcon.style.fontSize = '50px';
+      modalIcon.style.display = 'block';
+    } else {
+      modalIcon.innerHTML = '💖';
+      modalIcon.style.fontSize = '50px';
+      modalIcon.style.display = 'block';
+    }
+    modalText.innerHTML = message;
+    modal.style.display = 'flex';
+  }
+  
+  function closeModal() {
+    modal.style.display = 'none';
+  }
+  
+  window.onclick = (event) => {
+    if (event.target === modal) {
+      modal.style.display = 'none';
+    }
+  }
+
+  setTimeout(() => {
+    startConfetti();
+  }, 500);
+</script>
+</body>
+</html>
